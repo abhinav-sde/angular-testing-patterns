@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Angular Testing Interview Guide 🚀" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Angular Testing Interview Guide 🚀 — Angular Testing</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Testing</span>
+          <span class="brand-tagline">Jest · Harnesses · E2E</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/angulartestingapp/index.html" title="AngularTestingApp">T1</a></li><li><a class="nav-link active" href="../../tracks/overview/index.html" title="Overview">T2</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/angulartestingapp/index.html">AngularTestingApp</a></li><li><a class="mobile-nav-link active" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/overview/index.html">Overview</a> / <span>Angular Testing Interview Guide 🚀</span></p>
+        <article class="prose"><h1 id="angular-testing-interview-guide">Angular Testing Interview Guide 🚀</h1>
+<blockquote><p><strong>Target Audience:</strong> Senior Developers, Tech Leads, and Architects looking to master Angular testing strategies, tools, and best practices.</p></blockquote>
+<p>This guide is designed to prepare you for high-level technical interviews. It covers enterprise testing patterns, tool selection, and advanced Angular testing scenarios.</p>
+<p>For a high-level overview of tools and concepts, check the main <strong><a href="README.md">README</a></strong>.</p>
+<hr />
+<h2 id="table-of-contents">📖 Table of Contents</h2>
+<ul>
+<li><a href="#general-testing-strategy"><strong>General Testing Strategy</strong></a></li>
+<li><a href="#1-what-is-the-testing-pyramid-and-how-does-it-apply-to-angular">1. What is the Testing Pyramid and how does it apply to Angular?</a></li>
+<li><a href="#2-why-would-you-choose-jest-over-karma-for-angular-projects">2. Why would you choose Jest over Karma for Angular projects?</a></li>
+<li><a href="#unit-testing-jest"><strong>Unit Testing (Jest)</strong></a></li>
+<li><a href="#3-how-do-you-test-services-that-depend-on-httpclient">3. How do you test services that depend on HttpClient?</a></li>
+<li><a href="#4-how-do-you-handle-asynchronous-operations-in-angular-unit-tests">4. How do you handle asynchronous operations in Angular Unit Tests?</a></li>
+<li><a href="#5-how-do-you-unit-test-reactive-forms-validation">5. How do you unit test Reactive Forms validation?</a></li>
+<li><a href="#6-how-do-you-test-router-guards">6. How do you test Router Guards?</a></li>
+<li><a href="#7-what-is-marble-testing-and-how-do-you-use-it-for-rxjs">7. What is Marble Testing and how do you use it for RxJS?</a></li>
+<li><a href="#8-what-is-snapshot-testing-in-jest-and-when-should-you-use-it">8. What is Snapshot Testing in Jest and when should you use it?</a></li>
+<li><a href="#component-integration-testing"><strong>Component Integration Testing</strong></a></li>
+<li><a href="#9-what-is-the-difference-between-shallow-and-deep-component-testing">9. What is the difference between Shallow and Deep component testing?</a></li>
+<li><a href="#10-what-is-the-purpose-of-testbed-in-angular-testing">10. What is the purpose of <code>TestBed</code> in Angular testing?</a></li>
+<li><a href="#11-testbed-vs-isolated-testing-when-would-you-use-each">11. TestBed vs Isolated Testing: When would you use each?</a></li>
+<li><a href="#12-what-is-the-difference-between-specific-mocks-and-no_errors_schema">12. What is the difference between specific mocks and <code>NO_ERRORS_SCHEMA</code>?</a></li>
+<li><a href="#e2e-testing-cypress"><strong>E2E Testing (Cypress)</strong></a></li>
+<li><a href="#13-what-are-the-best-practices-for-e2e-testing-with-cypress-in-angular">13. What are the best practices for E2E testing with Cypress in Angular?</a></li>
+<li><a href="#14-how-would-you-improve-a-slow-cicd-test-pipeline">14. How would you improve a slow CI/CD test pipeline?</a></li>
+<li><a href="#best-practices"><strong>Best Practices</strong></a></li>
+<li><a href="#15-what-are-some-common-dos-and-donts-in-angular-testing">15. What are some common Do's and Don'ts in Angular Testing?</a></li>
+</ul>
+<hr />
+<h2 id="general-testing-strategy">General Testing Strategy</h2>
+<h3 id="1-what-is-the-testing-pyramid-and-how-does-it-apply-to-angular">1. What is the Testing Pyramid and how does it apply to Angular?</h3>
+<p>A healthy Angular application relies on a balanced testing strategy usually visualized as a pyramid. We prioritize fast, cheap unit tests over slower, more expensive E2E tests.</p>
+<div class="table-wrap"><table><thead><tr><th>Level</th><th>Scope</th><th>Tools</th><th>Responsibility</th><th>Cost/Speed</th></tr></thead><tbody>
+<tr><td><strong>Unit</strong></td><td>Individual functions, services, pipes, isolated components</td><td><strong>Jest</strong></td><td>Developer</td><td>Cheap / Fast ⚡</td></tr>
+<tr><td><strong>Component (Integration)</strong></td><td>Component + Template interaction, Child Component inter-op</td><td><strong>Jest</strong> + TestBed</td><td>Developer</td><td>Medium ⚠️</td></tr>
+<tr><td><strong>E2E (End-to-End)</strong></td><td>Full user journeys, real browser, backend integration</td><td><strong>Cypress</strong> / Playwright</td><td>QA / Dev</td><td>Expensive / Slow 🐌</td></tr>
+</tbody></table></div>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="2-why-would-you-choose-jest-over-karma-for-angular-projects">2. Why would you choose Jest over Karma for Angular projects?</h3>
+<p>By default, Angular uses Karma + Jasmine. However, modern enterprise projects (including this one) prefer <strong>Jest</strong> because:</p>
+<ul>
+<li><strong>Performance</strong>: Runs tests in parallel; significantly faster feedback loop.</li>
+<li><strong>Headless</strong>: No need to spawn a real browser for unit tests (runs in Node via jsdom).</li>
+<li><strong>All-in-One</strong>: Assertion library, test runner, and mocking support are built-in.</li>
+<li><strong>Snapshot Testing</strong>: Excellent for verifying UI structure without brittle selectors.</li>
+</ul>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<hr />
+<h2 id="unit-testing-jest">Unit Testing (Jest)</h2>
+<p><em>Focuses on business logic in isolation. Dependencies should ALWAYS be mocked.</em></p>
+<h3 id="3-how-do-you-test-services-that-depend-on-httpclient">3. How do you test services that depend on HttpClient?</h3>
+<p>Use <code>HttpClientTestingModule</code> and <code>HttpTestingController</code> to mock network requests instead of using real APIs.</p>
+<p><strong>Live Example</strong>: <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/services/user.service.ts">UserService source</a> | <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/services/user.service.spec.ts">Spec</a></p>
+<pre><code>import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+
+beforeEach(() =&gt; {
+  TestBed.configureTestingModule({
+    imports: [HttpClientTestingModule],
+    providers: [UserService]
+  });
+  httpMock = TestBed.inject(HttpTestingController);
+});
+
+it('should return users', () =&gt; {
+  service.getUsers().subscribe(users =&gt; {
+    expect(users.length).toBe(2);
+  });
+
+  const req = httpMock.expectOne('https://api.example.com/users');
+  expect(req.request.method).toBe('GET');
+  req.flush(mockUsers); // Respond with mock data
+});</code></pre>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="4-how-do-you-handle-asynchronous-operations-in-angular-unit-tests">4. How do you handle asynchronous operations in Angular Unit Tests?</h3>
+<p>You can control time in tests using <code>fakeAsync</code>, <code>tick</code>, and <code>flush</code>. This avoids flaky tests that rely on real <code>setTimeout</code>.</p>
+<p><strong>Live Example</strong>: <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/components/counter/counter.component.ts">CounterComponent source</a> | <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/components/counter/counter.component.spec.ts">Spec</a></p>
+<pre><code>import { fakeAsync, tick } from '@angular/core/testing';
+
+it('should increment after 1 second', fakeAsync(() =&gt; {
+  component.incrementAsync(); // Has a setTimeout inside
+  expect(component.count).toBe(0); // Not yet
+  
+  tick(1000); // Fast-forward time by 1000ms
+  expect(component.count).toBe(1); // Now it's updated!
+}));</code></pre>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="5-how-do-you-unit-test-reactive-forms-validation">5. How do you unit test Reactive Forms validation?</h3>
+<p>You test the form controls' state (valid/invalid/errors) directly after setting values.</p>
+<p><strong>Live Example</strong>: <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/components/user-form/user-form.component.ts">UserFormComponent source</a> | <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/components/user-form/user-form.component.spec.ts">Spec</a></p>
+<pre><code>it('should validate email format', () =&gt; {
+  const emailControl = component.userForm.get('email');
+  emailControl?.setValue('invalid-email');
+  expect(emailControl?.hasError('email')).toBeTruthy();
+  
+  emailControl?.setValue('valid@example.com');
+  expect(emailControl?.valid).toBeTruthy();
+});</code></pre>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="6-how-do-you-test-router-guards">6. How do you test Router Guards?</h3>
+<p>Router Guards are just services. You can mock the <code>Router</code> and <code>AuthService</code>, then call <code>canActivate</code> directly.</p>
+<p><strong>Live Example</strong>: <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/guards/auth.guard.ts">AuthGuard source</a> | <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/guards/auth.guard.spec.ts">Spec</a></p>
+<pre><code>it('should redirect to login when not authenticated', () =&gt; {
+  jest.spyOn(authService, 'isLoggedIn').mockReturnValue(false);
+  const mockUrlTree = {} as UrlTree;
+  jest.spyOn(router, 'createUrlTree').mockReturnValue(mockUrlTree);
+  
+  const result = guard.canActivate(mockRoute, mockState);
+  
+  expect(result).toBe(mockUrlTree);
+  expect(router.createUrlTree).toHaveBeenCalledWith(['/login'], {
+    queryParams: { returnUrl: '/dashboard' }
+  });
+});</code></pre>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="7-what-is-marble-testing-and-how-do-you-use-it-for-rxjs">7. What is Marble Testing and how do you use it for RxJS?</h3>
+<p>Marble testing allows you to test complex Observables (like <code>debounce</code>, <code>switchMap</code>, properties of time) in a synchronous, visual way using the <code>TestScheduler</code>.</p>
+<p><strong>Live Example</strong>: <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/services/mastery.service.ts">RxjsMasteryService source</a> | <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/services/mastery.service.spec.ts">Spec</a></p>
+<pre><code>testScheduler.run(({ hot, expectObservable }) =&gt; {
+  const terms$ = hot('-a--b-------c---|'); // Input stream events
+  const expected = '---------b-------c|'; // Expected output timing
+  
+  // Call service method with the hot observable
+  const result$ = service.search(terms$, mockApi);
+
+  expectObservable(result$).toBe(expected, { 
+    b: ['result b'],
+    c: ['result c']
+  });
+});</code></pre>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="8-what-is-snapshot-testing-in-jest-and-when-should-you-use-it">8. What is Snapshot Testing in Jest and when should you use it?</h3>
+<p>Snapshot testing captures the rendered DOM structure and saves it to a file. It is excellent for verifying UI structure without writing brittle selectors (e.g. &quot;div &gt; span.title&quot;). If the UI changes unintentionally, the snapshot test fails.</p>
+<p><strong>Live Example</strong>: <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/src/app/components/user-profile/user-profile.component.spec.ts">UserProfile Spec</a></p>
+<pre><code>it('should match snapshot', () =&gt; {
+  component.name = 'John Doe';
+  fixture.detectChanges();
+  expect(fixture.nativeElement).toMatchSnapshot();
+});</code></pre>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<hr />
+<h2 id="component-integration-testing">Component Integration Testing</h2>
+<p><em>Here we test how the Component class interacts with its Template (HTML).</em></p>
+<h3 id="9-what-is-the-difference-between-shallow-and-deep-component-testing">9. What is the difference between Shallow and Deep component testing?</h3>
+<ul>
+<li><strong>Shallow</strong>: Mocks child components (using <code>NO_ERRORS_SCHEMA</code> or specific mocks) to isolate the parent component. This results in faster, unit-like tests.</li>
+<li><strong>Deep</strong>: Renders the full component tree, including children. This is better for integration testing but is slower and more complex to setup.</li>
+</ul>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="10-what-is-the-purpose-of-testbed-in-angular-testing">10. What is the purpose of <code>TestBed</code> in Angular testing?</h3>
+<p><code>TestBed</code> is the primary API for writing unit tests for Angular interactables (Components, Directives, Pipes). It allows you to:</p>
+<ul>
+<li>Configure a dynamic Angular module (imports, declarations, providers).</li>
+<li>Create components and access their instances (<code>fixture.componentInstance</code>) and DOM (<code>fixture.nativeElement</code>).</li>
+<li>Inject services into the test environment.</li>
+</ul>
+<pre><code>beforeEach(async () =&gt; {
+  await TestBed.configureTestingModule({
+    imports: [UserProfileComponent], 
+    providers: [
+      { provide: UserService, useValue: mockUserService } // ALWAYS mock data services
+    ]
+  }).compileComponents();
+  
+  fixture = TestBed.createComponent(UserProfileComponent);
+  component = fixture.componentInstance;
+});</code></pre>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="11-testbed-vs-isolated-testing-when-would-you-use-each">11. TestBed vs Isolated Testing: When would you use each?</h3>
+<ul>
+<li><strong>Isolated Testing (new Class())</strong>: Best for Services and Pipes where the template/DOM is irrelevant. It is purely JavaScript testing and is the <strong>fastest</strong>.</li>
+<li><strong>TestBed</strong>: Essential for <strong>Components</strong> where you need to check:</li>
+<li>Template rendering (Did the <code>*ngIf</code> work?).</li>
+<li>Input/Output binding.</li>
+<li>Dependency Injection (e.g., creating a component that needs a Service).</li>
+</ul>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="12-what-is-the-difference-between-specific-mocks-and-no-errors-schema">12. What is the difference between specific mocks and <code>NO_ERRORS_SCHEMA</code>?</h3>
+<p>When dealing with child components in a parent's test:</p>
+<ul>
+<li><strong><code>NO_ERRORS_SCHEMA</code></strong>: Tells the compiler to ignore elements and attributes it doesn't recognize.</li>
+<li><em>Pros</em>: Easy setup for shallow testing.</li>
+<li><em>Cons</em>: Hides actual errors (e.g., typos in tag names <code>&lt;app-usr-profile&gt;</code> instead of <code>&lt;app-user-profile&gt;</code>).</li>
+<li><strong>Specific Mocks</strong>: Creating a dummy MockComponent.</li>
+<li><em>Pros</em>: Safer, mimics API explicitly.</li>
+<li><em>Cons</em>: More boilerplate.</li>
+</ul>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<hr />
+<h2 id="e2e-testing-cypress">E2E Testing (Cypress)</h2>
+<p><em>Verifying the application as a black box.</em></p>
+<h3 id="13-what-are-the-best-practices-for-e2e-testing-with-cypress-in-angular">13. What are the best practices for E2E testing with Cypress in Angular?</h3>
+<ul>
+<li><strong>Page Object Model (POM)</strong>: Abstract page selectors into classes to keep tests clean and maintainable.</li>
+<li><strong>Avoid UI Login</strong>: Programmatically log in via API request (<code>cy.request</code>) for 90% of tests to save time. Only test the actual Login Page UI once.</li>
+<li><strong>Resilient Selectors</strong>: Use <code>data-cy=&quot;submit-btn&quot;</code> attributes instead of prone-to-change CSS classes like <code>.btn-primary</code>.</li>
+</ul>
+<p><strong>Live Example</strong>: <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/cypress/support/page-objects/login.page.ts">LoginPage POM</a> | <a href="file:///d:/Angular%20Testing/Jest%20Unit%20Testing/AngularTestingApp/cypress/e2e/login.cy.ts">E2E Test</a></p>
+<pre><code>// Page Object Model Pattern
+import { LoginPage } from '../support/page-objects/login.page';
+
+it('should login successfully', () =&gt; {
+  const loginPage = new LoginPage();
+  loginPage
+    .visit()
+    .login('admin', '1234')
+    .shouldShowMessage('Login Successful!');
+});</code></pre>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<h3 id="14-how-would-you-improve-a-slow-ci-cd-test-pipeline">14. How would you improve a slow CI/CD test pipeline?</h3>
+<ul>
+<li><strong>Migrate to Jest</strong>: Its parallel execution is significantly faster than Karma.</li>
+<li><strong>Test Sharding</strong>: Split E2E tests across multiple machines (e.g., 5 machines running 20% of tests each).</li>
+<li><strong>Affected Tests Only</strong>: Use tools like <strong>Nx</strong> or <strong>Lerna</strong> to run tests only for projects/libs that changed in the PR.</li>
+<li><strong>Mock Backend</strong>: For some E2E tests, mock the backend responses to avoid network latency and backend flakiness.</li>
+</ul>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p>
+<hr />
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="15-what-are-some-common-do-s-and-don-ts-in-angular-testing">15. What are some common Do's and Don'ts in Angular Testing?</h3>
+<h4 id="do-s">✅ Do's</h4>
+<ul>
+<li><strong>AAA Pattern</strong>: Arrange (Mock/Setup), Act (Call method), Assert (Expect).</li>
+<li><strong>Mock Everything</strong>: Unit tests should <strong>never</strong> make real HTTP calls.</li>
+<li><strong>High Coverage</strong>: Aim for 80%+ branch coverage.</li>
+<li><strong>Descriptive Names</strong>: <code>it('should return 404 when user is not found', ...)</code></li>
+</ul>
+<h4 id="don-ts">❌ Don'ts</h4>
+<ul>
+<li><strong>Logic in Tests</strong>: Do not write complex <code>if</code> or <code>for</code> loops in your test blocks; tests should be linear and simple.</li>
+<li><strong>Testing Private Methods</strong>: Test the public API. If a private method is complex enough to need its own test, it probably belongs in a separate helper class or service.</li>
+<li><strong>Over-using E2E</strong>: Don't test every edge case in Cypress; use Unit tests for efficient edge-case coverage.</li>
+</ul>
+<p><a href="#table-of-contents">⬆️ Back to Top</a></p></article>
+        <div class="pager">
+          <a href="../angulartestingapp-readme/index.html">← Angular Testing Project</a>
+          <a href="../readme/index.html">Angular Testing Masterclass →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Testing is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Angular Testing Project","track":"AngularTestingApp","text":"# Angular Testing Project This project demonstrates comprehensive testing strategies in Angular 17+ including: - **Unit Testing**: Using Jest for fast, parallel execution. - **Inte","url":"../angulartestingapp-readme/index.html"},{"title":"Angular Testing Interview Guide 🚀","track":"Overview","text":"# Angular Testing Interview Guide 🚀 > **Target Audience:** Senior Developers, Tech Leads, and Architects looking to master Angular testing strategies, tools, and best practices. T","url":"./index.html"},{"title":"Angular Testing Masterclass","track":"Overview","text":"# Angular Testing Masterclass Welcome to the Angular Testing repository. This guide covers unit, component, integration, and E2E testing, with a sample Angular app and interview qu","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

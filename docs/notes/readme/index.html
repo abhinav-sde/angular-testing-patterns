@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Angular Testing Masterclass" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Angular Testing Masterclass — Angular Testing</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">Angular Testing</span>
+          <span class="brand-tagline">Jest · Harnesses · E2E</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/angulartestingapp/index.html" title="AngularTestingApp">T1</a></li><li><a class="nav-link active" href="../../tracks/overview/index.html" title="Overview">T2</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/angulartestingapp/index.html">AngularTestingApp</a></li><li><a class="mobile-nav-link active" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/overview/index.html">Overview</a> / <span>Angular Testing Masterclass</span></p>
+        <article class="prose"><h1 id="angular-testing-masterclass">Angular Testing Masterclass</h1>
+<p>Welcome to the Angular Testing repository. This guide covers unit, component, integration, and E2E testing, with a sample Angular app and interview questions.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="1-testing-pyramid">1. Testing Pyramid</h3>
+<ul>
+<li>1.1 <a href="#11-what-levels-of-testing-does-angular-use">What levels of testing does Angular use?</a></li>
+<li>1.2 <a href="#12-unit-vs-component-vs-e2e">Unit vs component vs E2E</a></li>
+</ul>
+<h3 id="2-tools">2. Tools</h3>
+<ul>
+<li>2.1 <a href="#21-jasmine-karma-and-testbed">Jasmine, Karma, and TestBed</a></li>
+<li>2.2 <a href="#22-why-jest">Why Jest?</a></li>
+<li>2.3 <a href="#23-cypress-vs-playwright">Cypress vs Playwright</a></li>
+</ul>
+<h3 id="3-practical-patterns">3. Practical Patterns</h3>
+<ul>
+<li>3.1 <a href="#31-how-do-you-test-a-service">How do you test a service?</a></li>
+<li>3.2 <a href="#32-shallow-vs-deep-component-tests">Shallow vs deep component tests</a></li>
+<li>3.3 <a href="#33-how-do-you-mock-httpclient">How do you mock HttpClient?</a></li>
+<li>3.4 <a href="#34-what-is-a-component-harness">What is a component harness?</a></li>
+<li>3.5 <a href="#35-what-is-the-page-object-model">What is the Page Object Model?</a></li>
+</ul>
+<h3 id="4-study-tracks-in-this-repo">4. Study Tracks in This Repo</h3>
+<ul>
+<li>4.1 <a href="#41-topic-index">Topic index</a></li>
+</ul>
+<hr />
+<h2 id="1-testing-pyramid">1. Testing Pyramid</h2>
+<h3 id="1-1-what-levels-of-testing-does-angular-use">1.1 What levels of testing does Angular use?</h3>
+<ul>
+<li>Many fast unit tests, fewer component/integration tests, and a small E2E suite for critical flows.</li>
+</ul>
+<h3 id="1-2-unit-vs-component-vs-e2e">1.2 Unit vs component vs E2E</h3>
+<ul>
+<li><strong>Unit</strong>: pipes, pure functions, service logic.</li>
+<li><strong>Component</strong>: template + class together through TestBed.</li>
+<li><strong>E2E</strong>: real browser, routing, and backend or mocked network.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-tools">2. Tools</h2>
+<h3 id="2-1-jasmine-karma-and-testbed">2.1 Jasmine, Karma, and TestBed</h3>
+<ul>
+<li>Jasmine provides <code>describe</code>, <code>it</code>, and <code>expect</code>.</li>
+<li>Karma runs tests in a browser.</li>
+<li>TestBed configures Angular DI for the test.</li>
+</ul>
+<h3 id="2-2-why-jest">2.2 Why Jest?</h3>
+<ul>
+<li>Faster startup, parallel runs, snapshots, and simpler CI.</li>
+<li>Common replacement for Karma + Jasmine in modern Angular apps.</li>
+</ul>
+<h3 id="2-3-cypress-vs-playwright">2.3 Cypress vs Playwright</h3>
+<ul>
+<li>Both drive a real browser for E2E flows.</li>
+<li>Prefer them over Protractor. Use stable selectors and page objects.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-practical-patterns">3. Practical Patterns</h2>
+<h3 id="3-1-how-do-you-test-a-service">3.1 How do you test a service?</h3>
+<ul>
+<li>Provide the service in TestBed, mock HTTP or collaborators, and assert returned values or side effects.</li>
+<li>For observables, assert emissions with marble tests or subscribe helpers.</li>
+</ul>
+<h3 id="3-2-shallow-vs-deep-component-tests">3.2 Shallow vs deep component tests</h3>
+<ul>
+<li>Shallow: stub child components and test the target in isolation.</li>
+<li>Deep: render children when the interaction between them is the behavior under test.</li>
+</ul>
+<h3 id="3-3-how-do-you-mock-httpclient">3.3 How do you mock HttpClient?</h3>
+<ul>
+<li>Use <code>HttpClientTestingModule</code> / <code>provideHttpClientTesting</code>.</li>
+<li>Expect a request, flush a response, and verify the service mapping.</li>
+</ul>
+<h3 id="3-4-what-is-a-component-harness">3.4 What is a component harness?</h3>
+<ul>
+<li>A test API over a component that hides DOM structure.</li>
+<li>Tests stay stable when markup changes. Angular Material ships harnesses; you can write your own.</li>
+</ul>
+<h3 id="3-5-what-is-the-page-object-model">3.5 What is the Page Object Model?</h3>
+<ul>
+<li>E2E tests talk to page objects, not raw selectors scattered through specs.</li>
+<li>Selectors live in one place, so UI changes are cheaper to update.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-study-tracks-in-this-repo">4. Study Tracks in This Repo</h2>
+<h3 id="4-1-topic-index">4.1 Topic index</h3>
+<ul>
+<li><a href="./AngularTestingApp/README.md">AngularTestingApp</a></li>
+<li><a href="./Interview-Questions.md">Interview Questions</a></li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<p>Personal Project by Abhinav Jha</p></article>
+        <div class="pager">
+          <a href="../interview-questions/index.html">← Angular Testing Interview Guide 🚀</a>
+          <span></span>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>Angular Testing is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Angular Testing Project","track":"AngularTestingApp","text":"# Angular Testing Project This project demonstrates comprehensive testing strategies in Angular 17+ including: - **Unit Testing**: Using Jest for fast, parallel execution. - **Inte","url":"../angulartestingapp-readme/index.html"},{"title":"Angular Testing Interview Guide 🚀","track":"Overview","text":"# Angular Testing Interview Guide 🚀 > **Target Audience:** Senior Developers, Tech Leads, and Architects looking to master Angular testing strategies, tools, and best practices. T","url":"../interview-questions/index.html"},{"title":"Angular Testing Masterclass","track":"Overview","text":"# Angular Testing Masterclass Welcome to the Angular Testing repository. This guide covers unit, component, integration, and E2E testing, with a sample Angular app and interview qu","url":"./index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
