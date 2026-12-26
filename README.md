@@ -1,50 +1,97 @@
-# Angular Testing Masterclass 🚀
+# Angular Testing Masterclass
 
-> **Target Audience:** Senior Developers, Tech Leads, and Architects.
+Welcome to the Angular Testing repository. This guide covers unit, component, integration, and E2E testing, with a sample Angular app and interview questions.
 
-This repository demonstrates enterprise-grade testing patterns in Angular. It is split into two main sections:
-1.  **[📘 Interview Questions & Deep Dive](Interview-Questions.md)**: A comprehensive Q&A guide for interview prep.
-2.  **Codebase**: A reference Angular project with 100% test coverage examples.
+## Table of Contents
 
----
+### 1. Testing Pyramid
+- 1.1 [What levels of testing does Angular use?](#11-what-levels-of-testing-does-angular-use)
+- 1.2 [Unit vs component vs E2E](#12-unit-vs-component-vs-e2e)
 
-## 🏗️ Types of Testing in Angular
+### 2. Tools
+- 2.1 [Jasmine, Karma, and TestBed](#21-jasmine-karma-and-testbed)
+- 2.2 [Why Jest?](#22-why-jest)
+- 2.3 [Cypress vs Playwright](#23-cypress-vs-playwright)
 
-Angular applications typically follow a standard testing pyramid. Here is how they compare to the .NET ecosystem:
+### 3. Practical Patterns
+- 3.1 [How do you test a service?](#31-how-do-you-test-a-service)
+- 3.2 [Shallow vs deep component tests](#32-shallow-vs-deep-component-tests)
+- 3.3 [How do you mock HttpClient?](#33-how-do-you-mock-httpclient)
+- 3.4 [What is a component harness?](#34-what-is-a-component-harness)
+- 3.5 [What is the Page Object Model?](#35-what-is-the-page-object-model)
 
-| Testing Level | Purpose | Scope | .NET Analogy |
-| :--- | :--- | :--- | :--- |
-| **Unit Testing** | Test logic in isolation | Class / Function | xUnit / NUnit |
-| **Component Testing** | Test UI + Logic integration | Component + Template | MVC Controller + View Integration |
-| **E2E Testing** | Test full user flows | Real Browser | Selenium / Playwright |
-
----
-
-## 🛠️ Tools & Ecosystem
-
-### 🔹 Default Stack (Legacy)
-*   **Jasmine**: Testing Framework (`describe`, `it`, `expect`).
-*   **Karma**: Test Runner (launches a real browser).
-*   **TestBed**: Angular's official Dependency Injection & Testing Environment.
-
-### 🔹 Modern Enterprise Stack (Recommended)
-*   **Jest**: ⚡ Zero-config, parallel execution, snapshot testing. (Replaces Karma + Jasmine).
-*   **Cypress / Playwright**: 🦅 Fast, reliable E2E testing. (Replaces Protractor).
+### 4. Study Tracks in This Repo
+- 4.1 [Topic index](#41-topic-index)
 
 ---
 
-## 📚 Key Topics Covered
+## 1. Testing Pyramid
 
-This repository and the **[Interview Guide](Interview-Questions.md)** cover the following core concepts:
+### 1.1 What levels of testing does Angular use?
+- Many fast unit tests, fewer component/integration tests, and a small E2E suite for critical flows.
 
-1.  **Unit Testing**: Services, Pipes, Directives.
-2.  **Component Testing**: Shallow vs Deep rendering.
-3.  **E2E Testing**: Page Object Model (POM) patterns.
-4.  **Integration Testing**: HTTP calls, State Management.
-5.  **Mocking**: Strategies for mocking Dependencies (`HttpClient`, Services).
-6.  **Service Testing**: Testing Business Logic and RxJS Observables.
+### 1.2 Unit vs component vs E2E
+- **Unit**: pipes, pure functions, service logic.
+- **Component**: template + class together through TestBed.
+- **E2E**: real browser, routing, and backend or mocked network.
+
+[Back to Top](#table-of-contents)
 
 ---
 
-### 🔗 Ready to dive deep?
-👉 **[Go to Angular Testing Interview Questions](Interview-Questions.md)**
+## 2. Tools
+
+### 2.1 Jasmine, Karma, and TestBed
+- Jasmine provides `describe`, `it`, and `expect`.
+- Karma runs tests in a browser.
+- TestBed configures Angular DI for the test.
+
+### 2.2 Why Jest?
+- Faster startup, parallel runs, snapshots, and simpler CI.
+- Common replacement for Karma + Jasmine in modern Angular apps.
+
+### 2.3 Cypress vs Playwright
+- Both drive a real browser for E2E flows.
+- Prefer them over Protractor. Use stable selectors and page objects.
+
+[Back to Top](#table-of-contents)
+
+---
+
+## 3. Practical Patterns
+
+### 3.1 How do you test a service?
+- Provide the service in TestBed, mock HTTP or collaborators, and assert returned values or side effects.
+- For observables, assert emissions with marble tests or subscribe helpers.
+
+### 3.2 Shallow vs deep component tests
+- Shallow: stub child components and test the target in isolation.
+- Deep: render children when the interaction between them is the behavior under test.
+
+### 3.3 How do you mock HttpClient?
+- Use `HttpClientTestingModule` / `provideHttpClientTesting`.
+- Expect a request, flush a response, and verify the service mapping.
+
+### 3.4 What is a component harness?
+- A test API over a component that hides DOM structure.
+- Tests stay stable when markup changes. Angular Material ships harnesses; you can write your own.
+
+### 3.5 What is the Page Object Model?
+- E2E tests talk to page objects, not raw selectors scattered through specs.
+- Selectors live in one place, so UI changes are cheaper to update.
+
+[Back to Top](#table-of-contents)
+
+---
+
+## 4. Study Tracks in This Repo
+
+### 4.1 Topic index
+- [AngularTestingApp](./AngularTestingApp/README.md)
+- [Interview Questions](./Interview-Questions.md)
+
+[Back to Top](#table-of-contents)
+
+---
+
+Personal Project by Abhinav Jha
